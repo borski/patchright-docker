@@ -90,6 +90,33 @@ docker run --rm -v ./output:/output ghcr.io/borski/patchright-docker \
   --screenshot /output/page.png --full-page
 ```
 
+## AI Agent Skill
+
+This repo includes an agent skill at `skills/patchright-docker/SKILL.md` for use with [OpenCode](https://opencode.ai), [Claude Code](https://docs.anthropic.com/en/docs/claude-code), or any tool that supports markdown skills.
+
+### Install the skill
+
+**OpenCode (global):**
+```bash
+cp -r skills/patchright-docker ~/.config/opencode/skills/patchright-docker
+```
+
+**Claude Code (global):**
+```bash
+cp -r skills/patchright-docker ~/.claude/skills/patchright-docker
+```
+
+**Per-project (either tool):**
+```bash
+# OpenCode
+cp -r skills/patchright-docker .opencode/skills/patchright-docker
+
+# Claude Code
+cp -r skills/patchright-docker .claude/skills/patchright-docker
+```
+
+The skill teaches the agent when and how to use patchright-docker: Cloudflare bypass patterns, selector extraction, JSON pipelines, screenshots, and script mode.
+
 ## Build
 
 ```bash
